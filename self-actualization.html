@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>做自己：八大天賦、驅動力與價值觀探索系統</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #cbd5e1;
+            --accent: #eff6ff;
+            --success: #10b981;
+            --success-hover: #059669;
+        }
+        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.6; margin: 0; padding: 12px; }
+        .container { max-width: 860px; margin: 0 auto; background: var(--card); padding: 22px; border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+        h1 { font-size: 1.55rem; color: #0f172a; margin: 0 0 10px 0; line-height: 1.3; }
+        h2 { font-size: 1.3rem; color: #0f172a; margin-top: 0; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+        h3 { font-size: 1.1rem; color: #1e293b; margin-top: 22px; }
+        .subtitle { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; border-left: 4px solid var(--primary); background: #f8fafc; padding: 12px 14px; border-radius: 0 8px 8px 0; }
+        
+        .progress-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 24px; }
+        .step-indicator { text-align: center; padding: 9px 4px; background: #e2e8f0; color: var(--muted); font-weight: bold; font-size: 0.82rem; border-radius: 8px; transition: 0.3s; display: flex; align-items: center; justify-content: center; }
+        .step-indicator.active { background: var(--primary); color: white; box-shadow: 0 2px 6px rgba(37,99,235,0.3); }
+        .step-indicator.done { background: var(--success); color: white; }
+        
+        .section { display: none; }
+        .section.active { display: block; animation: fadeIn 0.35s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .category-box { border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 18px; background: #ffffff; }
+        .category-title { font-weight: bold; font-size: 1.08rem; color: var(--primary); margin-bottom: 12px; border-bottom: 2px solid #eff6ff; padding-bottom: 6px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+        
+        .trait-item { background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0; transition: 0.2s; }
+        .trait-item.checked { background: #eff6ff; border-color: #93c5fd; }
+        .trait-label { display: flex; align-items: center; cursor: pointer; font-weight: 500; padding: 11px 12px; font-size: 0.98rem; width: 100%; }
+        .trait-label input { margin-right: 10px; width: 19px; height: 19px; accent-color: var(--primary); flex-shrink: 0; }
+        
+        .example-input, .custom-trait-input, textarea, input[type="text"], select, input[type="number"] {
+            width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 16px; background: #ffffff; color: var(--text);
+        }
+        .example-input { width: calc(100% - 24px); margin: 0 12px 12px 12px; display: none; font-size: 15px; }
+        .custom-trait-box { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #cbd5e1; }
+        .custom-trait-box label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 5px; font-weight: bold; }
+        
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 6px; font-size: 0.95rem; }
+        
+        .wish-item { padding: 14px 0; border-bottom: 1px solid #e2e8f0; }
+        .wish-item:last-child { border-bottom: none; }
+        .wish-text { font-size: 0.98rem; margin-bottom: 10px; color: #0f172a; }
+        .wish-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        @media (min-width: 600px) {
+            .wish-options { grid-template-columns: repeat(4, 1fr); }
+        }
+        .wish-options label { display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.9rem; background: #f8fafc; padding: 10px 6px; border-radius: 8px; border: 1px solid #e2e8f0; font-weight: 500; text-align: center; }
+        .wish-options label:has(input:checked) { background: #eff6ff; border-color: var(--primary); color: var(--primary); font-weight: bold; }
+        .wish-options input { margin-right: 6px; width: 16px; height: 16px; accent-color: var(--primary); }
+        
+        .ref-box { background: var(--accent); border: 1px solid #bfdbfe; padding: 14px; border-radius: 10px; margin-bottom: 18px; font-size: 0.92rem; }
+        .goal-selector { background: #fef3c7; border: 1px solid #fcd34d; padding: 16px; border-radius: 10px; margin-bottom: 20px; }
+        
+        .rank-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; background: #f8fafc; padding: 8px 12px; border-radius: 8px; border: 1px solid #e2e8f0; }
+        .rank-row input { width: 64px; padding: 8px; text-align: center; flex-shrink: 0; font-weight: bold; }
+        .rank-row span { font-size: 0.95rem; }
+
+        .btn-group { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
+        @media (min-width: 600px) {
+            .btn-group { flex-direction: row; }
+        }
+        button { padding: 14px 20px; border: none; border-radius: 10px; font-size: 1.05rem; font-weight: bold; cursor: pointer; transition: 0.2s; width: 100%; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:active, .btn-primary:hover { background: var(--primary-hover); }
+        .btn-secondary { background: #e2e8f0; color: #334155; }
+        .btn-secondary:active, .btn-secondary:hover { background: #cbd5e1; }
+        .btn-success { background: var(--success); color: white; }
+        .btn-success:active, .btn-success:hover { background: var(--success-hover); }
+        
+        pre { background: #1e293b; color: #f8fafc; padding: 16px; border-radius: 10px; white-space: pre-wrap; word-wrap: break-word; font-size: 0.88rem; line-height: 1.55; max-height: 480px; overflow-y: auto; }
+        .ref-pre { background: #ffffff; color: #1e293b; padding: 10px; margin-top: 8px; border: 1px solid #cbd5e1; max-height: 220px; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🧭 做自己：天賦、驅動力與價值觀探索</h1>
+    <div class="subtitle">
+        許多人終其一生都在走別人安排的路，臨老才遺憾沒有真正「做自己」。<br>
+        這是一套完全免費的自我盤點工具。請跟隨三個階段誠實面對內心，系統將生成專屬報告，並提供一段可直接交給 AI（Gemini / ChatGPT / Claude）的深度分析指令，幫你找出適合的學習資源、職訓中心或人生規劃。
+    </div>
+
+    <div class="progress-bar">
+        <div class="step-indicator active" id="ind-1">1. 八大天賦</div>
+        <div class="step-indicator" id="ind-2">2. 成就動力</div>
+        <div class="step-indicator" id="ind-3">3. 價值觀</div>
+        <div class="step-indicator" id="ind-4">4. AI 報告</div>
+    </div>
+
+    <!-- ==================== 第一關：八大多元天賦盤點 ==================== -->
+    <div class="section active" id="step-1">
+        <h2>第一關：八大多元天賦盤點</h2>
+        <div class="ref-box">
+            <strong>💡 填寫提示（實例與自訂補充皆為選填，寫得越具體，後續 AI 建議越精準）：</strong><br>
+            • 勾選「幾何推演」➔ 實例：<em>看平面圖就能在腦中還原立體結構，擅長空間與路線規劃。</em><br>
+            • 若清單中沒有列出你的拿手絕活，可直接在該分類底部的<strong>「自由補充欄」</strong>填寫關鍵字！
+        </div>
+        <div id="traits-container">
+            <noscript><p style="color:red;">您的瀏覽器停用了 JavaScript，請開啟後再執行測驗。</p></noscript>
+        </div>
+        <div class="btn-group">
+            <button type="button" class="btn-primary" onclick="goToStep(2)">完成第一關，進入第二關 ➔</button>
+        </div>
+    </div>
+
+    <!-- ==================== 第二關：成就與五大內在驅動力 ==================== -->
+    <div class="section" id="step-2">
+        <h2>第二關：高光時刻與五大內在驅動力</h2>
+        <div class="ref-box" id="ref-step1"></div>
+        <p style="color: var(--muted); font-size: 0.9rem;">※ 提示：若覺得打字繁瑣，上方的經歷欄位可留白，直接勾選下方的「五大內在驅動力」即可。</p>
+
+        <div class="form-group">
+            <label>1. 求學與青少年時期最有成就感的事（選填）</label>
+            <textarea id="exp-1" rows="2" placeholder="例如：解出別人解不開的幾何題、策劃社團活動..."></textarea>
+        </div>
+        <div class="form-group">
+            <label>當時讓你感到開心的真正原因（選填）</label>
+            <textarea id="rea-1" rows="2" placeholder="例如：享受把混亂變有序的過程、受到大家肯定..."></textarea>
+        </div>
+        <div class="form-group">
+            <label>2. 出社會或青壯年時期最有成就感的事（選填）</label>
+            <textarea id="exp-2" rows="2" placeholder="例如：獨立解決系統難題、幫助客戶或同事..."></textarea>
+        </div>
+        <div class="form-group">
+            <label>當時讓你感到開心的真正原因（選填）</label>
+            <textarea id="rea-2" rows="2" placeholder="例如：證明自己的能力、獲得實質報酬..."></textarea>
+        </div>
+        <div class="form-group">
+            <label>3. 近期生活中讓你覺得「這件事我做得真好」的經驗（選填）</label>
+            <textarea id="exp-3" rows="2" placeholder="例如：做出一道好菜、寫出一篇有共鳴的文章、修好家電..."></textarea>
+        </div>
+        <div class="form-group">
+            <label>當時讓你感到開心的真正原因（選填）</label>
+            <textarea id="rea-3" rows="2" placeholder="例如：沉浸在創作的平靜感中、看到別人開心..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>🌟 綜合以上，你這輩子最自豪的一次成功經驗是？（選填）</label>
+            <input type="text" id="most-success" placeholder="一句話描述即可">
+        </div>
+
+        <div class="category-box">
+            <div class="category-title">🎯 勾選驅動你產生成就感的「五大核心內在動力」（可複選）</div>
+            <div id="needs-container" class="grid-2"></div>
+        </div>
+
+        <div class="btn-group">
+            <button type="button" class="btn-secondary" onclick="goToStep(1)">⬅ 返回修改第一關</button>
+            <button type="button" class="btn-primary" onclick="goToStep(3)">完成第二關，進入第三關 ➔</button>
+        </div>
+    </div>
+
+    <!-- ==================== 第三關：32題原創價值觀權重測試 ==================== -->
+    <div class="section" id="step-3">
+        <h2>第三關：16 項核心價值觀權重測試</h2>
+        <div class="ref-box" id="ref-step2"></div>
+
+        <h3>第一部分：32 個生活與人生願景評估</h3>
+        <p style="color: var(--muted); font-size: 0.9rem;">請根據你「現階段」的真實感受，評估以下情境對你的吸引力（無感 0 分 / 有點嚮往 1 分 / 非常嚮往 3 分 / 夢寐以求 5 分）：</p>
+        <div id="wishes-container" class="category-box"></div>
+
+        <h3>第二部分：具體行動偏好排序</h3>
+        <p style="color: var(--muted); font-size: 0.9rem;">在以下感興趣的領域中，填入數字代表你的優先順序（<strong>1 代表最想做，2 代表次之</strong>，沒興趣請留白）：</p>
+        <div id="actions-container"></div>
+
+        <div class="btn-group">
+            <button type="button" class="btn-secondary" onclick="goToStep(2)">⬅ 返回修改第二關</button>
+            <button type="button" class="btn-success" onclick="goToStep(4)">🏁 完成測驗，生成專屬 AI 報告 ➔</button>
+        </div>
+    </div>
+
+    <!-- ==================== 第四關：最終報告與 AI 指令 ==================== -->
+    <div class="section" id="step-4">
+        <h2>🎉 你的專屬「做自己」分析報告</h2>
+        
+        <div class="goal-selector">
+            <label for="user-goal" style="font-weight: bold; display: block; margin-bottom: 8px;">📌 請選擇你目前最想解決的人生課題：</label>
+            <select id="user-goal" onchange="generateFinalReport()">
+                <option value="career">1. 職涯轉型與未來規劃（適合學校科系/學程、或各縣市職訓中心建議）</option>
+                <option value="sidehustle">2. 尋找適合自己的副業或第二專長（低風險起步方向與技能培訓）</option>
+                <option value="lifestyle">3. 退休或半退休生活規劃（適合培養的休閒、社群或移居生活調整）</option>
+                <option value="all">4. 全面性人生盤點（同時包含職涯/副業方向與理想生活型態）</option>
+            </select>
+            <div style="margin-top: 12px;">
+                <label for="user-city" style="font-size: 0.92rem; font-weight: bold; display: block; margin-bottom: 4px;">📍 你目前居住或偏好的活動縣市（選填，方便 AI 推薦在地職訓中心、社大或學校）：</label>
+                <input type="text" id="user-city" placeholder="例如：台北市、台中市、台南市、高雄市..." oninput="generateFinalReport()">
+            </div>
+        </div>
+
+        <p style="font-size: 0.95rem;"><strong>使用方式：</strong>點擊下方「一鍵複製完整指令與報告」，接著打開 <strong>Gemini、ChatGPT 或 Claude</strong> 直接貼上送出，AI 就會為你量身打造具體行動方案！</p>
+
+        <div class="btn-group" style="margin-top: 12px; margin-bottom: 16px;">
+            <button type="button" class="btn-primary" onclick="copyReport()">📋 一鍵複製完整報告與 AI 指令</button>
+            <button type="button" class="btn-success" onclick="downloadReport()">📥 下載純文字檔 (.txt)</button>
+        </div>
+
+        <pre id="final-report-output"></pre>
+
+        <div class="btn-group">
+            <button type="button" class="btn-secondary" onclick="goToStep(3)">⬅ 返回修改第三關</button>
+            <button type="button" class="btn-secondary" onclick="location.reload()">🔄 清空重測</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const TRAITS_DB = {
+    "一、邏輯與數理運算天賦": ["幾何推演", "代數與數理計算", "系統除錯 (Debug)", "數據歸納分析", "嚴密因果推理", "統計與機率評估", "拆解複雜問題", "流程架構設計"],
+    "二、空間與視覺建構天賦": ["立體空間概念", "地圖與方向辨識", "結構與機械感", "色彩敏銳度", "室內與空間佈置", "視覺美感設計", "影像構圖攝影", "模型與立體組裝"],
+    "三、語言與文字表達天賦": ["精準文字書寫", "故事與敘事能力", "口語表達說服", "外語學習敏銳", "抓重點摘要能力", "幽默與諷刺機智", "辯論與邏輯陳述", "資料考據與閱讀"],
+    "四、人際互動與共情天賦": ["察言觀色", "深度傾聽不批判", "衝突調解協調", "團隊號召領導", "教學與引導後輩", "照顧與陪伴他人", "溫暖親切易相處", "包容接納多元"],
+    "五、自然與環境觀察天賦": ["動植物照護", "園藝與植栽種植", "氣候與環境敏銳", "食材辨識與料理", "戶外山林探索", "生活細節觀察", "生態與地理興趣"],
+    "六、身體動覺與手作天賦": ["雙手靈巧精細", "工具與器械操作", "水電與器物修繕", "手工藝與木工", "體能與耐力持久", "肢體協調平衡", "運動競技反應"],
+    "七、音樂與聲音敏銳天賦": ["音準與音色辨識", "樂器演奏能力", "歌唱與聲音表達", "對節奏韻律敏銳", "對環境聲響敏感", "鑑賞古典或各類音樂"],
+    "八、內省與自我覺察天賦": ["獨立思考不盲從", "情緒穩定冷靜", "高度自律與抗壓", "哲學與人生思辨", "看清事物底層本質", "誠實面對自我", "堅持原則與耐心"]
+};
+
+const NEEDS_DB = {
+    "1. 掌控與自主": ["自己決定工作與生活節奏", "不願受制於僵化體制", "獨立完成高難度挑戰", "掌握決策與資源主導權"],
+    "2. 創造與解決": ["從無到有做出原創作品", "把混亂無序變成井井有條", "修好或優化壞掉的系統/器物", "透過設計或文字表達自我"],
+    "3. 連結與貢獻": ["陪伴與協助他人成長", "獲得志同道合群體的認同", "與人深度交流思想", "傳承經驗並對社會產生正向影響"],
+    "4. 探索與求知": ["徹底搞懂未知的底層原理", "體驗不同文化與自然風景", "持續學習跨領域新知識", "享受思考與解謎的純粹樂趣"],
+    "5. 穩定與富足": ["累積實質財富與被動收入", "保障自己與家人的生活品質", "擁有安全感與可預期的環境", "專業實力獲得市場實質回報"]
+};
+
+const WISHES_DB = [
+    { id: 1, text: "推動制度或環境改革，消除社會上不合理的偏見與不公。", val: "公平正義" },
+    { id: 2, text: "創立或資助公益計畫，實質改善弱勢族群的處境。", val: "利他關懷" },
+    { id: 3, text: "在專業圈或社會上擁有高知名度，名字經常被公開讚譽。", val: "社會聲望" },
+    { id: 4, text: "主導一個高難度專案並大獲成功，證明自己的頂尖實力。", val: "專業成就" },
+    { id: 5, text: "每天都能睡到自然醒，享受美食、按摩與無憂無慮的休閒。", val: "享樂舒適" },
+    { id: 6, text: "看透世事運作的底層邏輯，成為一個通透豁達的智者。", val: "人生智慧" },
+    { id: 7, text: "身處一個完全透明、沒有欺騙與虛偽的純粹環境中。", val: "真誠正直" },
+    { id: 8, text: "完全自己掌控時間，沒有人可以規定你的作息與做事方式。", val: "高度自主" },
+    { id: 9, text: "擁有花不完的被動收入與資產，徹底實現財務自由。", val: "財富自由" },
+    { id: 10, text: "掌握組織或政策的核心決策權，能夠決定資源如何分配。", val: "影響與權力" },
+    { id: 11, text: "擁有靈魂契合的伴侶與深厚穩固的家庭情感連結。", val: "情感與愛" },
+    { id: 12, text: "住在充滿設計感與藝術品的房子裡，每天欣賞絕美風景。", val: "美感體驗" },
+    { id: 13, text: "擁有強健的體魄與充沛的精力，到老都能保持健康活力。", val: "身心健康" },
+    { id: 14, text: "內心常保平靜喜悅，不再受焦慮、憤怒或自我懷疑困擾。", val: "內在平靜" },
+    { id: 15, text: "擁有無限的學習資源與時間，不斷鑽研感興趣的專業知識。", val: "求知探索" },
+    { id: 16, text: "將一件技藝或工藝打磨到極致，創造出能流傳下去的代表作。", val: "匠心極致" },
+    { id: 17, text: "為弱勢或少數發聲，讓被忽視的群體獲得應有的尊重與資源。", val: "公平正義" },
+    { id: 18, text: "擔任志工、導師或助人者，親眼見證別人因為你而變好。", val: "利他關懷" },
+    { id: 19, text: "在公開場合演講或發表作品，獲得全場觀眾的掌聲與推崇。", val: "社會聲望" },
+    { id: 20, text: "攻克別人無法解決的技術或營運難題，成為團隊不可或缺的核心。", val: "專業成就" },
+    { id: 21, text: "環遊世界住遍頂級飯店，體驗各國最道地的文化與娛樂。", val: "享樂舒適" },
+    { id: 22, text: "理解生命的意義與時間的本質，面對人生重大抉擇從不迷惘。", val: "人生智慧" },
+    { id: 23, text: "堅持原則不妥協，哪怕吃虧也要說真話、做對的事。", val: "真誠正直" },
+    { id: 24, text: "隨心所欲安排每一天的行程，想投入創作就投入、想休息就休息。", val: "高度自主" },
+    { id: 25, text: "建立成功的商業或投資模式，看著資產規模持續穩健倍增。", val: "財富自由" },
+    { id: 26, text: "帶領一群人朝著你設定的願景前進，成為團隊的精神領袖。", val: "影響與權力" },
+    { id: 27, text: "身邊圍繞著一群真誠相待的摯友，彼此支持、無話不談。", val: "情感與愛" },
+    { id: 28, text: "親手創作出動人的音樂、畫作、文字或生活空間美學。", val: "美感體驗" },
+    { id: 29, text: "規律運動與健康飲食，享受身體充滿力量與輕盈的感覺。", val: "身心健康" },
+    { id: 30, text: "透過冥想、閱讀、獨處或心靈修練，達到與自己完全和解的狀態。", val: "內在平靜" },
+    { id: 31, text: "像偵探一樣拆解複雜現象，享受把未知事物徹底搞懂的快感。", val: "求知探索" },
+    { id: 32, text: "不追求表面虛名，只專注於把細節做到無可挑剔的完美境界。", val: "匠心極致" }
+];
+
+const ACTIONS_DB = {
+    "數理、科技與系統": ["學習程式設計、數據分析或 AI 工具應用", "研究工程結構、空間規劃或製圖設計", "從事邏輯推演、策略顧問或系統優化"],
+    "美感與生活創作": ["透過寫作、攝影、繪畫或音樂表達創意", "研究室內佈置、園藝種植或生活空間美學", "培養烹飪、烘焙、咖啡或品茶等生活技藝"],
+    "手作與實用工藝": ["學習木工、水電修繕、金工或器物修復", "參與農事體驗、自然生態保育或戶外探索"],
+    "助人與知識傳承": ["投入教育、心理輔導、社工或公益志工", "寫作專欄、經營自媒體或開課分享專業觀點", "擔任職場或人生導師，指導後輩解決難題"],
+    "商業與資產規劃": ["創業或經營一人公司、個人品牌", "研究投資理財、財務規劃與資產配置", "學習數位行銷、電商營運或商業談判"]
+};
+
+function initApp() {
+    const traitsDiv = document.getElementById("traits-container");
+    let traitsHtml = "";
+    for (const [cat, items] of Object.entries(TRAITS_DB)) {
+        traitsHtml += `<div class="category-box"><div class="category-title">${cat}</div><div class="grid-2">`;
+        items.forEach(item => {
+            traitsHtml += `
+                <div class="trait-item">
+                    <label class="trait-label">
+                        <input type="checkbox" class="trait-cb" data-cat="${cat}" value="${item}" onchange="toggleExampleInput(this)">
+                        <span>${item}</span>
+                    </label>
+                    <input type="text" class="example-input" placeholder="寫下簡單實例（選填）...">
+                </div>`;
+        });
+        const shortCat = cat.split("、")[1] || cat;
+        traitsHtml += `</div>
+            <div class="custom-trait-box">
+                <label>＋ 自由補充「${shortCat}」相關專長（選填）：</label>
+                <input type="text" class="custom-trait-input" data-cat="${cat}" placeholder="例如：清單沒列出的特殊技能、證照或拿手絕活...">
+            </div>
+        </div>`;
+    }
+    traitsDiv.innerHTML = traitsHtml;
+
+    const needsDiv = document.getElementById("needs-container");
+    let needsHtml = "";
+    for (const [cat, items] of Object.entries(NEEDS_DB)) {
+        needsHtml += `<div style="margin-bottom: 10px;"><strong>${cat}</strong><br>`;
+        items.forEach(item => {
+            needsHtml += `<label style="display:flex; align-items:center; padding: 7px 0; cursor:pointer; font-size:0.96rem;"><input type="checkbox" class="need-cb" value="[${cat}] ${item}" style="width:18px; height:18px; margin-right:10px; accent-color:var(--primary); flex-shrink:0;"> ${item}</label>`;
+        });
+        needsHtml += `</div>`;
+    }
+    needsDiv.innerHTML = needsHtml;
+
+    const wishesDiv = document.getElementById("wishes-container");
+    let wishesHtml = "";
+    WISHES_DB.forEach(w => {
+        wishesHtml += `
+            <div class="wish-item">
+                <div class="wish-text"><strong>${w.id}.</strong> ${w.text}</div>
+                <div class="wish-options">
+                    <label><input type="radio" name="wish_${w.id}" value="0" checked> 無感</label>
+                    <label><input type="radio" name="wish_${w.id}" value="1"> 有點嚮往</label>
+                    <label><input type="radio" name="wish_${w.id}" value="3"> 非常嚮往</label>
+                    <label><input type="radio" name="wish_${w.id}" value="5"> 夢寐以求</label>
+                </div>
+            </div>`;
+    });
+    wishesDiv.innerHTML = wishesHtml;
+
+    const actionsDiv = document.getElementById("actions-container");
+    let actionsHtml = "";
+    for (const [cat, items] of Object.entries(ACTIONS_DB)) {
+        actionsHtml += `<div class="category-box"><div class="category-title">${cat}</div>`;
+        items.forEach(item => {
+            actionsHtml += `
+                <div class="rank-row">
+                    <input type="number" min="1" max="15" class="action-rank" data-cat="${cat}" data-item="${item}" placeholder="順位">
+                    <span>${item}</span>
+                </div>`;
+        });
+        actionsHtml += `</div>`;
+    }
+    actionsDiv.innerHTML = actionsHtml;
+}
+
+function toggleExampleInput(cb) {
+    const card = cb.closest(".trait-item");
+    const input = cb.parentElement.nextElementSibling;
+    if (cb.checked) {
+        card.classList.add("checked");
+        input.style.display = "block";
+    } else {
+        card.classList.remove("checked");
+        input.style.display = "none";
+    }
+}
+
+function getStep1Summary() {
+    let grouped = {};
+    document.querySelectorAll(".trait-cb:checked").forEach(cb => {
+        const cat = cb.getAttribute("data-cat");
+        const val = cb.value;
+        const ex = cb.parentElement.nextElementSibling.value.trim();
+        if (!grouped[cat]) grouped[cat] = [];
+        grouped[cat].push(ex ? `${val}（實例：${ex}）` : val);
+    });
+
+    document.querySelectorAll(".custom-trait-input").forEach(inp => {
+        const customVal = inp.value.trim();
+        if (customVal) {
+            const cat = inp.getAttribute("data-cat");
+            if (!grouped[cat]) grouped[cat] = [];
+            grouped[cat].push(`【自訂補充】${customVal}`);
+        }
+    });
+
+    if (Object.keys(grouped).length === 0) return "（尚未勾選或填寫任何天賦特質）";
+
+    let res = "";
+    for (const [cat, list] of Object.entries(grouped)) {
+        res += `• ${cat}：${list.join("、")}\n`;
+    }
+    return res;
+}
+
+function getStep2Summary() {
+    let res = "";
+    const e1 = document.getElementById("exp-1").value.trim();
+    const r1 = document.getElementById("rea-1").value.trim();
+    const e2 = document.getElementById("exp-2").value.trim();
+    const r2 = document.getElementById("rea-2").value.trim();
+    const e3 = document.getElementById("exp-3").value.trim();
+    const r3 = document.getElementById("rea-3").value.trim();
+    const ms = document.getElementById("most-success").value.trim();
+
+    if (e1 || r1) res += `• 青少年期成就：${e1 || "未填"}（原因：${r1 || "未填"}）\n`;
+    if (e2 || r2) res += `• 青壯年期成就：${e2 || "未填"}（原因：${r2 || "未填"}）\n`;
+    if (e3 || r3) res += `• 近期生活成就：${e3 || "未填"}（原因：${r3 || "未填"}）\n`;
+    if (ms) res += `• 最自豪的成功：${ms}\n`;
+
+    const needs = Array.from(document.querySelectorAll(".need-cb:checked")).map(cb => cb.value);
+    res += needs.length > 0 ? `• 核心內在驅動力：${needs.join("、")}\n` : "• 核心內在驅動力：（未勾選）\n";
+    return res;
+}
+
+function goToStep(step) {
+    if (step === 2) {
+        document.getElementById("ref-step1").innerHTML = `<strong>📋 第一關八大天賦盤點結果（請對照以下特質回想成功經驗）：</strong><pre class="ref-pre">${getStep1Summary()}</pre>`;
+    } else if (step === 3) {
+        document.getElementById("ref-step2").innerHTML = `<strong>📋 前兩關盤點摘要（請帶著這些認識評估核心價值觀）：</strong><pre class="ref-pre">${getStep1Summary()}\n${getStep2Summary()}</pre>`;
+    } else if (step === 4) {
+        generateFinalReport();
+    }
+
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.getElementById(`step-${step}`).classList.add("active");
+
+    for (let i = 1; i <= 4; i++) {
+        const ind = document.getElementById(`ind-${i}`);
+        ind.classList.remove("active", "done");
+        if (i < step) ind.classList.add("done");
+        if (i === step) ind.classList.add("active");
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function generateFinalReport() {
+    let scores = {};
+    WISHES_DB.forEach(w => {
+        if (!scores[w.val]) scores[w.val] = 0;
+        const checkedRadio = document.querySelector(`input[name="wish_${w.id}"]:checked`);
+        const val = checkedRadio ? parseInt(checkedRadio.value) : 0;
+        scores[w.val] += val;
+    });
+
+    const sortedValues = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+    const topValues = sortedValues.filter(v => v[1] > 0).slice(0, 5);
+
+    let actionsList = [];
+    document.querySelectorAll(".action-rank").forEach(inp => {
+        const rank = parseInt(inp.value);
+        if (rank > 0) {
+            actionsList.push({ cat: inp.getAttribute("data-cat"), item: inp.getAttribute("data-item"), rank: rank });
+        }
+    });
+    actionsList.sort((a, b) => a.rank - b.rank);
+
+    let actionText = actionsList.length > 0
+        ? actionsList.map(a => `• [順位 ${a.rank}] (${a.cat}) ${a.item}`).join("\n")
+        : "（未填寫具體行動排序）";
+
+    let valueText = topValues.length > 0
+        ? topValues.map((v, i) => `第 ${i+1} 名：${v[0]}（${v[1]} 分）`).join("\n")
+        : "（尚未勾選任何願景分數）";
+
+    let allValueText = sortedValues.map(v => `${v[0]}:${v[1]}分`).join(" | ");
+
+    const goal = document.getElementById("user-goal").value;
+    const city = document.getElementById("user-city").value.trim() || "台灣（不限縣市，請提供各區代表性選項）";
+
+    let taskPrompt = "";
+    if (goal === "career") {
+        taskPrompt = `我目前正面臨【職涯轉型與未來人生規劃】。請根據我的八大天賦特質、成就驅動力與核心價值觀，為我深度剖析：\n1. 我最適合從事哪 3 類具體的職業或工作型態？為什麼？\n2. 如果我要補足專業能力，建議我去進修什麼大學/研究所科系、在職學分班，或是參加【${city}】勞動部勞動力發展署/職訓中心的哪些具體職業訓練課程？\n3. 幫我擬定一個為期 6 個月的具體轉型行動計畫。`;
+    } else if (goal === "sidehustle") {
+        taskPrompt = `我目前希望尋找【適合自己的副業或第二專長】，在不影響現有生活的前提下「做自己」。請根據我的測驗資料：\n1. 推薦 3 個高度契合我天賦與價值觀的副業或一人創業模式。\n2. 針對這些方向，建議我可以去參加【${city}】的哪些職業訓練中心課程、社群工作坊或線上學習資源來低成本起步？\n3. 提醒我以我的性格與天賦特質，在經營副業時最容易踩到的盲點是什麼。`;
+    } else if (goal === "lifestyle") {
+        taskPrompt = `我目前希望規劃【真正適合自己的休閒生活、退休生活或生活型態調整】，不想再為別人而活。請根據我的測驗資料：\n1. 推薦 3 種能讓我進入「心流」且滿足核心價值觀的休閒活動、志工服務或興趣社群。\n2. 建議我可以去參加【${city}】的哪些社區大學、職訓中心藝文/實作課程或在地團體？\n3. 根據我對環境與價值觀的渴望，評估我是否適合調整現有的居住地點（例如移居山海、鄉間或不同城市）與生活節奏。`;
+    } else {
+        taskPrompt = `我希望能對人生進行【全面性的重新校準】，同時兼顧「自我實現（職涯/副業）」與「理想生活型態」。請根據我的測驗資料：\n1. 綜合分析我的核心天賦與前三大價值觀，寫出一段對我「人生使命與做自己定義」的深度總結。\n2. 分別為我建議：最適合的「正職/副業方向」以及「休閒/生活重心」。\n3. 針對【${city}】，推薦我可以善用的在地資源（包含適合進修的學校科系、勞動部職訓中心課程、社區大學/在地社團或生活環境調整建議）。`;
+    }
+
+    const finalOutput = `你現在是一位精通職涯規劃、心理學與台灣在地教育/職訓資源的資深人生教練。
+我剛完成了一份深度的「八大天賦、成就驅動力與價值觀自我盤點」。許多人終其一生都在走別人安排的路，我希望透過這份資料真正認識自己，做出不後悔的人生選擇。
+
+請仔細閱讀以下我的完整測驗報告，並回答我的問題：
+
+==================================================
+【一、我的八大多元天賦盤點】
+${getStep1Summary()}
+【二、我的人生高光時刻與內在驅動力】
+${getStep2Summary()}
+【三、我的核心價值觀排行榜（單項滿分10分）】
+${valueText}
+(16項完整分佈：${allValueText})
+
+【四、我最感興趣的具體行動偏好】
+${actionText}
+==================================================
+
+🎯 【我需要你給我的具體建議（居住/偏好地區：${city}）】：
+${taskPrompt}
+
+請用溫暖、客觀、不說教且極具洞察力的語氣回覆我，並條列出具體可執行的台灣在地資源與步驟。`;
+
+    document.getElementById("final-report-output").textContent = finalOutput;
+}
+
+function copyReport() {
+    const text = document.getElementById("final-report-output").textContent;
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+            alert("✅ 已成功複製完整報告與 AI 指令！\n\n現在請打開 Gemini、ChatGPT 或 Claude，直接貼上送出即可獲得專屬分析！");
+        }).catch(() => fallbackCopyText(text));
+    } else {
+        fallbackCopyText(text);
+    }
+}
+
+function fallbackCopyText(text) {
+    const textArea = document.createElement("textarea");
+    textArea.value = text;
+    textArea.style.position = "fixed";
+    textArea.style.left = "-999999px";
+    document.body.appendChild(textArea);
+    textArea.focus();
+    textArea.select();
+    try {
+        document.execCommand('copy');
+        alert("✅ 已成功複製完整報告與 AI 指令！\n\n現在請打開 Gemini、ChatGPT 或 Claude，直接貼上送出即可獲得專屬分析！");
+    } catch (err) {
+        alert("⚠️ 您的瀏覽器限制自動複製，請直接長按下方黑色區塊全選文字複製即可！");
+    }
+    document.body.removeChild(textArea);
+}
+
+function downloadReport() {
+    const text = document.getElementById("final-report-output").textContent;
+    const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "做自己_八大天賦與價值觀AI分析報告.txt";
+    a.click();
+    URL.revokeObjectURL(url);
+}
+
+document.addEventListener("DOMContentLoaded", initApp);
+</script>
+
+</body>
+</html>
